@@ -80,4 +80,4 @@ Talep formunda bot tuzağı (gizli alan) ve aynı IP için 10 dakikada en fazla 
 | `src/admin/` | Yönetim paneli (`crm.js`: talepler ve işletmeler/QR) |
 | `server/index.js` | Express: ürün, talep, işletme API'leri, görsel yükleme |
 
-Karakter çizimden üretilir: 4 karelik yürüme çizimini `tools/character-source.png` olarak koyup `python tools/build_sprite.py tools/character-source.png public/assets/character.png 640` çalıştırın (arka planı temizler, kareleri ortalar). Giriş sahnesi `public/assets/atelier.jpg` illüstrasyonudur; tepsi ve süslü tabakların konumları `src/worlds/Hub.js` içindeki `HOTSPOTS` ile ayarlanır.
+Karakter çizimden üretilir: 4 karelik yürüme çizimini `tools/character-source.png` olarak koyup `python tools/build_sprite.py tools/character-source.png public/assets/character.png 640` çalıştırın (arka planı temizler, kareleri ortalar). Giriş sahnesi `tools/atelier-source.png` (4096×2048) illüstrasyonudur; sitede ekrana göre `public/assets/atelier-4k.jpg` ya da `atelier-2k.jpg` yüklenir. Başlık, görseldeki boş duvara (`WALL`) yerleşir; tepsi ve süslü tabakların konumları `src/worlds/Hub.js` içindeki `HOTSPOTS` ile ayarlanır.

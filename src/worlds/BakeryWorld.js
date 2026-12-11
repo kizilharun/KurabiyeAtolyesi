@@ -30,7 +30,9 @@ export class BakeryWorld extends WalkWorld {
         accent: theme.accent,
         glowColor: theme.glow,
         envIntensity: 0.35,
-        camDist: 0.84, // oda içi: kamera biraz daha yakın
+        camDist: 0.74, // oda içi: kamera biraz daha yakın
+        focusDist: 1.0, // ürünün önünde dururken kız da şövale de kadrajda kalsın
+        charHeight: 2.3, // pastacı kız ekranda belirgin olsun
         lookLift: 0.45, // bakış yukarıda, boş zemin azalsın
         shadowColor: 'rgba(90,55,35,0.45)',
       },

@@ -129,7 +129,7 @@ export class WalkWorld {
     this.gates.forEach((g) => this.buildGate(g.x + 1.1, g.category.name, g));
     await this.buildExhibits();
 
-    this.character = new Character(this.ctx.charTex, { height: 1.55, shadowColor: this.cfg.shadowColor });
+    this.character = new Character(this.ctx.charTex, { height: this.cfg.charHeight ?? 1.55, shadowColor: this.cfg.shadowColor });
     this.scene.add(this.character.group);
     this.x = this.prevX = 0;
     this.pathPoint(0, this.character.group.position);
@@ -306,7 +306,8 @@ export class WalkWorld {
     const lift = this.cfg.lookLift ?? 0;
     const c = ch.group.position;
     const baseOff = _v.set(-1.4 * kd, 2.25 + (k - 1) * 0.2 + lift * 0.5, 8.4 * kd);
-    const focOff = _v2.set(0.3 * kd, 1.9 + (k - 1) * 0.2 + lift * 0.5, 6.6 * kd);
+    const kf = k * (this.cfg.focusDist ?? this.cfg.camDist ?? 1);
+    const focOff = _v2.set(0.3 * kf, 1.9 + (k - 1) * 0.2 + lift * 0.5, 6.6 * kf);
     baseOff.lerp(focOff, w);
     // Bölge kapısına yaklaşırken kamera biraz geri çekilip tabelayı kadraja alır
     let gw = 0;

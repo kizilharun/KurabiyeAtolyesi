@@ -111,6 +111,7 @@ async function show(key, { first = false } = {}) {
   if (world) disposeScene(world.scene);
   world = next;
   worldKey = key;
+  resetQuality();
 
   // kaydırma alanı
   if (key === 'hub') {
@@ -349,7 +350,15 @@ addEventListener('resize', () => {
  */
 // Piksel bütçesi: dev monitörlerde çizilen piksel sayısı sınırlanır (fark edilmez, akıcılık çok artar)
 const PIXEL_BUDGET = 3.0e6;
-const maxDpr = () => Math.max(0.75, Math.min(devicePixelRatio, 1.75, Math.sqrt(PIXEL_BUDGET / (innerWidth * innerHeight))));
+// Giriş tek bir görsel çizdiği için ucuz: orada her zaman ekranın gerçek çözünürlüğü (keskin illüstrasyon)
+const maxDpr = () =>
+  worldKey === 'hub' ? Math.min(devicePixelRatio, 2) : Math.max(0.75, Math.min(devicePixelRatio, 1.75, Math.sqrt(PIXEL_BUDGET / (innerWidth * innerHeight))));
+function resetQuality() {
+  quality.max = quality.dpr = maxDpr();
+  quality.hold = 2;
+  quality.good = quality.bad = 0;
+  renderer?.setPixelRatio(quality.dpr);
+}
 const quality = { max: maxDpr(), min: 0.75, dpr: maxDpr(), t: 0, n: 0, good: 0, bad: 0, hold: 2, suggested: false };
 function adaptQuality(rawDt) {
   if (transitioning) return;
@@ -412,7 +421,7 @@ function frame(now) {
   renderer.render(world.scene, world.camera);
 
   if (worldKey === 'hub') {
-    for (const k of ['concept', 'classics']) ui.placePortalLabel(k, world.portalScreenPos(k), world.hovered === k);
+    for (const k of ['concept', 'classics']) ui.placePortalLabel(k, world.portalScreenPos(k), world.highlight === k);
   } else {
     ui.updateWorld({ progress, active: world.active, activeCategory: world.activeCategory, labelPos: world.activeScreenPos() });
   }

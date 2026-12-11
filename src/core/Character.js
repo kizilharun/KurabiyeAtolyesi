@@ -65,7 +65,7 @@ export class Character {
     this.phase = 0;
     this.idle = 1;
     this.frame = 0;
-    this.stride = 1.5; // 4 karelik tam döngüde alınan yol (büyüdükçe adımlar sakinleşir)
+    this.stride = 1.5 * (height / 1.55); // 4 karelik tam döngüde alınan yol (büyüdükçe adımlar sakinleşir)
     this.maxCycles = 1.25; // saniyedeki en fazla adım döngüsü — hızlı kaydırmada bacaklar çılgınca dönmesin
     this.time = 0;
     this.setFrame(IDLE_FRAME);

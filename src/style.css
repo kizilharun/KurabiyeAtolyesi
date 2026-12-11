@@ -2420,10 +2420,33 @@ body[data-view='hub'] .vignette {
   box-shadow: 0 0 0 4px #fff, 0 0 0 5.5px rgba(192, 128, 61, 0.6), 0 22px 44px -12px rgba(192, 128, 61, 0.55);
 }
 
-/* dar ama yatay ekran: başlık biraz daha geniş */
-@media (max-aspect-ratio: 13/10) and (min-aspect-ratio: 9/10) {
+/* yatay ekran: başlık + düğmeler görseldeki boş duvarın ortasına oturur (konum Hub.js'den gelir) */
+@media (min-aspect-ratio: 9/10) {
   .hub-title {
-    width: min(52vw, 560px);
+    --fit: min(var(--wall-w, 600px), 680px);
+    left: var(--wall-x, 63vw);
+    right: auto;
+    top: var(--wall-y, 14vh);
+    width: var(--fit);
+    min-height: var(--wall-h, 40vh);
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hub-title h1 {
+    font-size: clamp(34px, calc(var(--fit) * 0.12), 86px);
+  }
+  .hub-title .sub {
+    font-size: clamp(13px, calc(var(--fit) * 0.027), 18px);
+  }
+}
+/* duvar dar kalırsa (ör. kare ekranlar) üç düğme sığsın */
+@media (min-aspect-ratio: 9/10) and (max-aspect-ratio: 13/10) {
+  .cta-main,
+  .cta-alt {
+    padding: 11px 16px;
+    font-size: 14px;
   }
 }
 
@@ -2477,5 +2500,78 @@ body[data-view='hub'] .vignette {
   }
   .portal-label b {
     font-size: 14.5px;
+  }
+}
+
+/* kapı etiketleri: metin + açık bir "İçeri gir" düğmesi */
+.portal-label {
+  display: grid;
+  justify-items: center;
+  row-gap: 7px;
+  padding: 11px 22px 12px;
+  cursor: pointer;
+  transition: background 0.35s, box-shadow 0.35s, scale 0.35s;
+}
+.pl-text {
+  display: grid;
+  justify-items: center;
+  row-gap: 1px;
+}
+.pl-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px 6px;
+  border-radius: 999px;
+  background: #fbe7e4;
+  color: #b35e6c;
+  font: 800 12.5px var(--sans);
+  letter-spacing: 0.02em;
+  transition: background-color 0.35s, color 0.35s;
+}
+.pl-go i {
+  font-style: normal;
+  display: inline-block;
+  animation: pl-nudge 1.4s ease-in-out infinite;
+}
+@keyframes pl-nudge {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 4px 0; }
+}
+.portal-label.hover {
+  scale: 1.07;
+}
+.portal-label.hover .pl-go,
+.portal-label:hover .pl-go {
+  background-color: #d98591;
+  color: #fff;
+}
+.hub-title .ask i {
+  font-style: normal;
+  display: inline-block;
+  color: var(--blush-deep);
+  animation: ask-bob 1.6s ease-in-out infinite;
+}
+@keyframes ask-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 3px; }
+}
+@media (max-aspect-ratio: 9/10) {
+  .portal-label {
+    row-gap: 5px;
+    padding: 8px 12px 9px;
+  }
+  .portal-label small {
+    display: none;
+  }
+  .pl-go {
+    padding: 4px 11px 5px;
+    font-size: 11.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-go i,
+  .hub-title .ask i {
+    animation: none;
   }
 }

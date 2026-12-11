@@ -10,13 +10,15 @@ import { damp, isMobile } from '../core/utils.js';
  *   Üzerine gelince o bölge ışıldar, tıklanınca kadraj oraya dalar.
  * Dikey ekranda görsel, başlık ile düğmeler arasındaki bantta durur ve kenarları kreme erir.
  */
-const IMG_ASPECT = 1774 / 887;
+const IMG_ASPECT = 2; // 4096×2048
 // görsel koordinatları (0..1, y aşağı)
-const PORTRAIT_SPAN = 0.74;
+const PORTRAIT_SPAN = 0.8;
 const HOTSPOTS = {
-  classics: { c: [0.43, 0.735], r: [0.205, 0.115] },
-  concept: { c: [0.735, 0.7], r: [0.2, 0.17] },
+  classics: { c: [0.42, 0.72], r: [0.21, 0.115] }, // tepsi + soğutma teli
+  concept: { c: [0.705, 0.765], r: [0.15, 0.18] }, // süslü kurabiye tabakları
 };
+// başlık ve düğmelerin oturduğu boş duvar (lambanın altından kutuların soluna)
+const WALL = { u0: 0.46, u1: 0.8, v0: 0.12, v1: 0.54 };
 
 export class Hub {
   constructor(ctx) {
@@ -33,10 +35,21 @@ export class Hub {
     this.zoom = { k: 0, key: 'classics' };
     this.rect = { x: 0, y: 0, w: 1, h: 1 };
     this.measureT = 0;
+    // kimse dokunmazken iki bölge sırayla ışıldar: "buralar tıklanabilir" der
+    this.attract = null;
+    this.idleT = 0;
+  }
+  /** Etiketin vurgulanacağı bölge: üzerine gelinen ya da sırası gelen */
+  get highlight() {
+    return this.hovered || this.attract;
   }
 
   async init() {
-    const tex = await new THREE.TextureLoader().loadAsync('/assets/atelier.jpg');
+    // ekranda gerçekten gereken çözünürlüğe göre 4K ya da 2K görsel
+    const need = Math.max(innerWidth, innerHeight * IMG_ASPECT) * Math.min(devicePixelRatio, 2);
+    const maxTex = this.ctx.renderer.capabilities.maxTextureSize;
+    const src = need > 2300 && maxTex >= 4096 ? '/assets/atelier-4k.jpg' : '/assets/atelier-2k.jpg';
+    const tex = await new THREE.TextureLoader().loadAsync(src);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = this.ctx.renderer.capabilities.getMaxAnisotropy();
     tex.minFilter = THREE.LinearMipmapLinearFilter;
@@ -51,6 +64,7 @@ export class Hub {
       uBg: { value: new THREE.Color('#fbf1e4') },
       uHotA: { value: hs('classics') },
       uHotB: { value: hs('concept') },
+      uTexel: { value: new THREE.Vector2(1 / tex.image.width, 1 / tex.image.height) },
       uHA: { value: 0 },
       uHB: { value: 0 },
       uFade: { value: 0 },
@@ -62,16 +76,45 @@ export class Hub {
       vertexShader: /* glsl */ `void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }`,
       fragmentShader: /* glsl */ `
         uniform sampler2D uMap;
-        uniform vec2 uRes;
+        uniform vec2 uRes, uTexel;
         uniform vec4 uRect, uWin, uHotA, uHotB;
         uniform float uTime, uHA, uHB, uFade;
         uniform vec3 uBg;
         float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        // Catmull-Rom (9 okuma): büyütülen görselde bilineer bulanıklık yerine keskin kenarlar
+        vec3 sharpTex(vec2 uv){
+          vec2 tp = uv / uTexel;
+          vec2 t1 = floor(tp - 0.5) + 0.5;
+          vec2 f = tp - t1;
+          vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+          vec2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+          vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+          vec2 w3 = f * f * (-0.5 + 0.5 * f);
+          vec2 w12 = w1 + w2;
+          vec2 o12 = w2 / w12;
+          vec2 p0 = (t1 - 1.0) * uTexel;
+          vec2 p3 = (t1 + 2.0) * uTexel;
+          vec2 p12 = (t1 + o12) * uTexel;
+          vec3 c = vec3(0.0);
+          c += texture2D(uMap, vec2(p0.x, p0.y)).rgb * w0.x * w0.y;
+          c += texture2D(uMap, vec2(p12.x, p0.y)).rgb * w12.x * w0.y;
+          c += texture2D(uMap, vec2(p3.x, p0.y)).rgb * w3.x * w0.y;
+          c += texture2D(uMap, vec2(p0.x, p12.y)).rgb * w0.x * w12.y;
+          c += texture2D(uMap, vec2(p12.x, p12.y)).rgb * w12.x * w12.y;
+          c += texture2D(uMap, vec2(p3.x, p12.y)).rgb * w3.x * w12.y;
+          c += texture2D(uMap, vec2(p0.x, p3.y)).rgb * w0.x * w3.y;
+          c += texture2D(uMap, vec2(p12.x, p3.y)).rgb * w12.x * w3.y;
+          c += texture2D(uMap, vec2(p3.x, p3.y)).rgb * w3.x * w3.y;
+          return max(c, 0.0);
+        }
         void main(){
           vec2 s = vec2(gl_FragCoord.x / uRes.x, 1.0 - gl_FragCoord.y / uRes.y);
           vec2 l = (s - uRect.xy) / uRect.zw;
           vec2 img = uWin.xy + clamp(l, 0.0, 1.0) * uWin.zw;
-          vec3 col = texture2D(uMap, vec2(img.x, 1.0 - img.y)).rgb;
+          vec2 tuv = vec2(img.x, 1.0 - img.y);
+          // ekranda büyütülüyorsa bikübik, küçültülüyorsa mipmap'li normal okuma
+          float mag = (uWin.z / uTexel.x) / (uRect.z * uRes.x);
+          vec3 col = mag < 1.0 ? sharpTex(tuv) : texture2D(uMap, tuv).rgb;
 
           // seçilebilir bölgeler: üzerine gelinen bölge ışıldar, geri kalan hafifçe kısılır
           float da = length((img - uHotA.xy) / uHotA.zw);
@@ -84,6 +127,16 @@ export class Hub {
           col += vec3(1.0, 0.86, 0.62) * 0.11 * m;
           float ring = smoothstep(0.07, 0.0, abs(da - 1.0)) * uHA + smoothstep(0.07, 0.0, abs(db - 1.0)) * uHB;
           col += vec3(1.0, 0.93, 0.78) * ring * 0.18 * (0.75 + 0.25 * sin(uTime * 3.0));
+          // her iki bölgeden de sürekli yayılan yumuşak ışık halkaları (dokunulabilir olduklarını belli eder)
+          float ripple = 0.0;
+          for (int k = 0; k < 2; k++) {
+            float ph = fract(uTime * 0.42 + float(k) * 0.5);
+            float ra = 0.55 + ph * 0.6;
+            float fadeR = (1.0 - ph) * smoothstep(0.0, 0.15, ph);
+            ripple += smoothstep(0.05, 0.0, abs(da - ra)) * fadeR * (1.0 - uHB);
+            ripple += smoothstep(0.05, 0.0, abs(db - ra)) * fadeR * (1.0 - uHA);
+          }
+          col += vec3(1.0, 0.95, 0.85) * ripple * 0.16;
 
           // pencereden süzülen ışık hüzmeleri
           vec2 o = vec2(0.03, -0.12);
@@ -218,11 +271,41 @@ export class Hub {
     return best;
   }
 
+  /** Yatay ekranda başlık bloğu görseldeki boş duvarın ortasına oturur */
+  placeTitle() {
+    const el = (this.titleEl ||= document.querySelector('#hub-ui .hub-title'));
+    if (!el) return;
+    if (this.portrait) {
+      if (this.titleKey) {
+        el.style.removeProperty('--wall-x');
+        el.style.removeProperty('--wall-y');
+        el.style.removeProperty('--wall-w');
+        el.style.removeProperty('--wall-h');
+        this.titleKey = '';
+      }
+      return;
+    }
+    const a = this.toScreen(WALL.u0, WALL.v0);
+    const b = this.toScreen(WALL.u1, WALL.v1);
+    const top = Math.max(a.y, 76); // üst menünün altında kalsın
+    const x = Math.round((a.x + b.x) / 2);
+    const w = Math.round(b.x - a.x);
+    const y = Math.round(top);
+    const h = Math.round(b.y - top);
+    const key = `${x},${y},${w},${h}`;
+    if (key === this.titleKey) return;
+    this.titleKey = key;
+    el.style.setProperty('--wall-x', `${x}px`);
+    el.style.setProperty('--wall-y', `${y}px`);
+    el.style.setProperty('--wall-w', `${w}px`);
+    el.style.setProperty('--wall-h', `${h}px`);
+  }
+
   /** Kapı etiketi: bölgenin alt kenarı (dikey ekranda bandın altı) */
   portalScreenPos(key) {
     if (!this.win) return { x: -999, y: -999 };
     const h = HOTSPOTS[key];
-    const p = this.toScreen(h.c[0], h.c[1] + h.r[1] * 0.75);
+    const p = this.toScreen(h.c[0], h.c[1] + h.r[1] * (key === 'classics' ? 0.55 : 0.3));
     if (this.portrait) {
       // dar ekranda iki etiket yan yana, bandın hemen altında
       p.y = (this.rect.y + this.rect.h) * innerHeight - 14;
@@ -255,8 +338,22 @@ export class Hub {
     U.uRect.value.set(this.rect.x, this.rect.y, this.rect.w, this.rect.h);
     U.uWin.value.set(this.win.u0, this.win.v0, this.win.du, this.win.dv);
     U.uFade.value = this.portrait ? 1 : 0;
+    this.placeTitle();
     if (!this.busy) this.hovered = this.pick();
-    for (const k of ['classics', 'concept']) this.hover[k] = damp(this.hover[k], this.hovered === k ? 1 : 0, 7, dt);
+    // boşta: 2 sn sonra başlar; tepsi, tabaklar, kısa ara... diye döner
+    if (this.hovered || this.busy) {
+      this.idleT = 0;
+      this.attract = null;
+    } else {
+      this.idleT += dt;
+      const t = this.idleT - 1.6;
+      const slot = t < 0 ? -1 : Math.floor(t / 1.6) % 3;
+      this.attract = slot === 0 ? 'classics' : slot === 1 ? 'concept' : null;
+    }
+    for (const k of ['classics', 'concept']) {
+      const target = this.hovered === k ? 1 : this.attract === k ? 0.55 : 0;
+      this.hover[k] = damp(this.hover[k], target, this.hovered ? 7 : 3.5, dt);
+    }
     U.uHA.value = this.hover.classics;
     U.uHB.value = this.hover.concept;
   }
