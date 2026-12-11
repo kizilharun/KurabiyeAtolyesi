@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { damp, radialTexture } from './utils.js';
 
-const FRAMES = 6;
-const CELL_ASPECT = 225 / 387; // tools/build_sprite.py çıktısı
+const FRAMES = 4;
+const IDLE_FRAME = 1; // ayakların toplandığı kare
+const CELL_ASPECT = 468 / 640; // tools/build_sprite.py çıktısı
 
 let baseTexture = null;
 export async function loadCharacterTexture(renderer) {
@@ -64,10 +65,10 @@ export class Character {
     this.phase = 0;
     this.idle = 1;
     this.frame = 0;
-    this.stride = 1.7; // 6 karelik tam döngüde alınan yol (büyüdükçe adımlar sakinleşir)
+    this.stride = 1.5; // 4 karelik tam döngüde alınan yol (büyüdükçe adımlar sakinleşir)
     this.maxCycles = 1.25; // saniyedeki en fazla adım döngüsü — hızlı kaydırmada bacaklar çılgınca dönmesin
     this.time = 0;
-    this.setFrame(0);
+    this.setFrame(IDLE_FRAME);
   }
 
   setFrame(i) {
@@ -88,10 +89,10 @@ export class Character {
       this.setFrame(Math.floor(this.phase * FRAMES) % FRAMES);
     } else {
       this.idle += dt;
-      if (this.idle > 0.18 && this.frame !== 0) {
+      if (this.idle > 0.18 && this.frame !== IDLE_FRAME) {
         // durunca ayaklar toplanan kareye dön
         this.phase = 0;
-        this.setFrame(0);
+        this.setFrame(IDLE_FRAME);
       }
     }
 

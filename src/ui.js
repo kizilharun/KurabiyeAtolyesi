@@ -11,21 +11,21 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export const WORLD_KEYS = ['classics', 'concept'];
 export const WORLD_META = {
   classics: {
-    title: 'Tereyağlı Klasikler',
-    hint: 'Kaydır ve buğday tarlasında yürü',
+    title: 'Klasik Lezzetler',
+    hint: 'Kaydır, vitrin boyunca yürü',
     touchHint: 'Kaydır ya da alttaki kartları çevir',
-    see: 'Tarlada gör',
+    see: 'Vitrinde gör',
     perks: ['Premium tereyağı, katkı maddesi yok', 'Kafe ve pastanelere toptan fiyat', 'Ücretsiz tadım numunesi bırakıyoruz'],
-    theme: 'garden',
+    theme: 'classic',
     slug: 'klasikler',
   },
   concept: {
     title: 'Konsept Kurabiyeler',
-    hint: 'Kaydır ve şeker diyarında yürü',
+    hint: 'Kaydır, kutlama masalarını gez',
     touchHint: 'Kaydır ya da alttaki kartları çevir',
-    see: 'Şeker diyarında gör',
+    see: 'Kutlama masasında gör',
     perks: ['El boyaması şeker hamuru, tereyağlı hamur', 'İsim, tarih, renk ve logo ile kişiselleştirme', 'Tek tek paketli, hediyelik sunum'],
-    theme: 'balloon',
+    theme: 'concept',
     slug: 'konsept',
   },
 };

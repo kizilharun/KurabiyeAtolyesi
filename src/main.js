@@ -12,7 +12,7 @@ import { RequestPanel, trackArrival, REF_KEY } from './requests.js';
 /*
  * Adresler:
  *   #/                       giriş adası
- *   #/klasikler              buğday tarlası (yürüyüş)
+ *   #/klasikler              klasik lezzetler vitrini (yürüyüş)
  *   #/konsept/<ürün>         dünyayı açar, ürünün yanına ışınlar ve ürünü gösterir (paylaşılan bağlantılar)
  *   #/katalog[/<dünya>]      liste görünümünü açar
  *   #/talep[/<tür>]          talep panelini açar (siparis | numune | etkinlik)

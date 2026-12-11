@@ -4,14 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Kurabiye Atölyesi — El yapımı tereyağlı ve konsept kurabiyeler</title>
-    <meta name="description" content="Buğday tarlasında yürüyün, şeker diyarında gezinin. Kafe ve pastaneler için tereyağlı klasikler; doğum günü, baby shower ve yılbaşı için şeker hamuru konsept kurabiyeler. Numune ve sipariş talebi." />
-    <meta name="theme-color" content="#fdf0ea" />
+    <meta name="description" content="Atölyemizde dolaşın, kurabiyeleri raflarda görün. Kafe ve pastaneler için tereyağlı klasik lezzetler; doğum günü, baby shower ve yılbaşı için şeker hamuru konsept kurabiyeler. Numune ve sipariş talebi." />
+    <meta name="theme-color" content="#fbf1e4" />
     <meta property="og:title" content="Kurabiye Atölyesi" />
     <meta property="og:description" content="El yapımı tereyağlı ve konsept kurabiyeler — numune iste, sipariş ver, etkinliğine özel teklif al." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23e3ad62'/><circle cx='36' cy='40' r='6' fill='%234a2616'/><circle cx='60' cy='34' r='5' fill='%234a2616'/><circle cx='58' cy='62' r='6' fill='%234a2616'/><circle cx='38' cy='66' r='4' fill='%234a2616'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/assets/atelier.jpg" as="image" />
     <link rel="preload" href="/assets/character.png" as="image" />
   </head>
   <body data-view="loading">
@@ -24,9 +25,9 @@
         <span class="brand-text"><b data-brand-name>Kurabiye Atölyesi</b><small data-brand-tagline></small></span>
       </a>
       <nav class="topnav">
-        <button id="back-btn" class="pill" hidden><i aria-hidden="true">←</i><span class="back-text"> Adaya dön</span></button>
+        <button id="back-btn" class="pill" hidden><i aria-hidden="true">←</i><span class="back-text"> Atölyeye dön</span></button>
         <a class="pill ghost nav-world" href="#/konsept" data-portal="concept">Konsept Kurabiyeler</a>
-        <a class="pill ghost nav-world" href="#/klasikler" data-portal="classics">Tereyağlı Klasikler</a>
+        <a class="pill ghost nav-world" href="#/klasikler" data-portal="classics">Klasik Lezzetler</a>
         <button class="pill ghost nav-shop" data-catalog>Tüm ürünler</button>
         <button class="pill solid nav-req" data-req="siparis" aria-label="Sipariş listem ve talepler"><span class="nav-req-text">Talep / Sipariş</span><i class="badge" data-cart-count hidden>0</i></button>
       </nav>
@@ -35,10 +36,12 @@
     <!-- GİRİŞ ADASI -->
     <section id="hub-ui" hidden>
       <div class="hub-title">
-        <p class="kicker" id="hub-kicker">Hoş geldin</p>
-        <h1 data-brand-name>Kurabiye Atölyesi</h1>
-        <p class="sub" data-brand-tagline></p>
-        <p class="ask">Bugün nereyi keşfetmek istersin?</p>
+        <div class="hub-head">
+          <p class="kicker" id="hub-kicker">Hoş geldin</p>
+          <h1 data-brand-name>Kurabiye Atölyesi</h1>
+          <p class="sub" data-brand-tagline></p>
+          <p class="ask">Tepsiye ya da süslü tabaklara dokun, içeri buyur.</p>
+        </div>
         <div class="hub-cta">
           <div class="cta-row">
             <button class="cta-main" data-req="numune">Numune iste</button>
@@ -50,11 +53,11 @@
       </div>
       <button class="portal-label" id="portal-concept" data-portal="concept">
         <b>Konsept Kurabiyeler</b>
-        <small>Doğum günü, baby shower, yılbaşı</small>
+        <small>Doğum günü · baby shower · yılbaşı</small>
       </button>
       <button class="portal-label" id="portal-classics" data-portal="classics">
-        <b>Tereyağlı Klasikler</b>
-        <small>Kafe & pastane serisi</small>
+        <b>Klasik Lezzetler</b>
+        <small>Kafe & pastane vitrini</small>
       </button>
     </section>
 
@@ -159,7 +162,7 @@
     <!-- YÜKLEME -->
     <div id="loader">
       <div class="loader-inner">
-        <div class="walker"></div>
+        <img class="loader-baker" src="/assets/baker.png" alt="" />
         <p class="loader-brand" data-brand-name>Kurabiye Atölyesi</p>
         <div class="loader-track"><div id="loader-bar"></div></div>
         <p id="loader-text">Yükleniyor…</p>

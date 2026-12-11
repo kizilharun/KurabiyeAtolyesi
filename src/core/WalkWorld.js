@@ -302,9 +302,11 @@ export class WalkWorld {
 
     // Kamera
     const k = this.portrait ? 1.55 : 1;
+    const kd = k * (this.cfg.camDist ?? 1);
+    const lift = this.cfg.lookLift ?? 0;
     const c = ch.group.position;
-    const baseOff = _v.set(-1.4 * k, 2.25 + (k - 1) * 0.2, 8.4 * k);
-    const focOff = _v2.set(0.3 * k, 1.9 + (k - 1) * 0.2, 6.6 * k);
+    const baseOff = _v.set(-1.4 * kd, 2.25 + (k - 1) * 0.2 + lift * 0.5, 8.4 * kd);
+    const focOff = _v2.set(0.3 * kd, 1.9 + (k - 1) * 0.2 + lift * 0.5, 6.6 * kd);
     baseOff.lerp(focOff, w);
     // Bölge kapısına yaklaşırken kamera biraz geri çekilip tabelayı kadraja alır
     let gw = 0;
@@ -323,7 +325,7 @@ export class WalkWorld {
     desiredPos.y += this.parallax.y * 0.3;
 
     // portre ekranda bakış biraz yukarıda: ön plandaki boş zemin azalır
-    const look = new THREE.Vector3(c.x + 1.8, c.y + 1.15 + (this.portrait ? 1.0 : 0), c.z - 0.6);
+    const look = new THREE.Vector3(c.x + 1.8, c.y + 1.15 + lift + (this.portrait ? 1.0 : 0), c.z - 0.6);
     if (nearest >= 0) {
       const ex = this.exhibits[nearest];
       if (ex) {
