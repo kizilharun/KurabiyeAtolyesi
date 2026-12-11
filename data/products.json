@@ -1,0 +1,272 @@
+{
+  "brand": {
+    "name": "Kurabiye Atölyesi",
+    "tagline": "El yapımı tereyağlı ve konsept kurabiyeler",
+    "whatsapp": "905000000000",
+    "instagram": "kurabiyeatolyesi",
+    "phone": "+90 500 000 00 00",
+    "email": ""
+  },
+  "categories": {
+    "classics": [
+      {
+        "id": "kafe",
+        "name": "Kafe & Pastane Serisi"
+      },
+      {
+        "id": "cay",
+        "name": "Çay Saati"
+      },
+      {
+        "id": "kutu",
+        "name": "Hediye Kutuları"
+      }
+    ],
+    "concept": [
+      {
+        "id": "yilbasi",
+        "name": "Yılbaşı"
+      },
+      {
+        "id": "dogum-gunu",
+        "name": "Doğum Günü"
+      },
+      {
+        "id": "baby-shower",
+        "name": "Baby Shower"
+      },
+      {
+        "id": "kurumsal",
+        "name": "Kurumsal & Logolu"
+      }
+    ]
+  },
+  "classics": [
+    {
+      "id": "cc1",
+      "name": "Tereyağlı Kurabiye",
+      "price": 18,
+      "unit": "adet",
+      "minQty": 50,
+      "shelfLife": "21 gün",
+      "description": "Bol tereyağlı, ağızda dağılan klasik. Kahvenin yanına en çok istenen kurabiyemiz.",
+      "category": "kafe",
+      "image": "/uploads/seed/classic-1.svg",
+      "images": [
+        "/uploads/seed/classic-1.svg"
+      ]
+    },
+    {
+      "id": "cc2",
+      "name": "Çikolata Parçacıklı",
+      "price": 22,
+      "unit": "adet",
+      "minQty": 50,
+      "shelfLife": "14 gün",
+      "description": "Belçika çikolatası parçaları ve tereyağı. Dışı çıtır, içi yumuşacık.",
+      "category": "kafe",
+      "image": "/uploads/seed/classic-2.svg",
+      "images": [
+        "/uploads/seed/classic-2.svg"
+      ]
+    },
+    {
+      "id": "cc3",
+      "name": "Fındıklı Kıtır",
+      "price": 20,
+      "unit": "adet",
+      "minQty": 50,
+      "shelfLife": "21 gün",
+      "description": "Kavrulmuş Karadeniz fındığı ile çıtır çıtır. Çay ve kahveyle mükemmel uyum.",
+      "category": "kafe",
+      "image": "/uploads/seed/classic-3.svg",
+      "images": [
+        "/uploads/seed/classic-3.svg"
+      ]
+    },
+    {
+      "id": "cc4",
+      "name": "Ahududu Reçelli Linzer",
+      "price": 28,
+      "unit": "adet",
+      "minQty": 30,
+      "shelfLife": "10 gün",
+      "description": "Ev yapımı ahududu reçeli, bademli tereyağlı hamur ve pudra şekeri.",
+      "category": "cay",
+      "image": "/uploads/seed/classic-4.svg",
+      "images": [
+        "/uploads/seed/classic-4.svg"
+      ]
+    },
+    {
+      "id": "cc5",
+      "name": "Bademli Hilal",
+      "price": 24,
+      "unit": "adet",
+      "minQty": 30,
+      "shelfLife": "21 gün",
+      "description": "Öğütülmüş badem ve tereyağı, üzeri bol pudra şekeri. Çay saatinin yıldızı.",
+      "category": "cay",
+      "image": "/uploads/seed/classic-5.svg",
+      "images": [
+        "/uploads/seed/classic-5.svg"
+      ]
+    },
+    {
+      "id": "cc6",
+      "name": "Kakaolu Damalı",
+      "price": 22,
+      "unit": "adet",
+      "minQty": 50,
+      "shelfLife": "21 gün",
+      "description": "Vanilyalı ve kakaolu hamurun dama deseni. Vitrinde en çok dikkat çeken klasik.",
+      "category": "cay",
+      "image": "/uploads/seed/classic-6.svg",
+      "images": [
+        "/uploads/seed/classic-6.svg"
+      ]
+    },
+    {
+      "id": "cc7",
+      "name": "Karışık Hediye Kutusu",
+      "price": 450,
+      "unit": "kutu (24 adet)",
+      "minQty": 5,
+      "shelfLife": "14 gün",
+      "description": "Dört çeşit tereyağlı kurabiye, kraft kutu ve kurdele. Kafe vitrini ve hediye için.",
+      "category": "kutu",
+      "image": "/uploads/seed/classic-7.svg",
+      "images": [
+        "/uploads/seed/classic-7.svg"
+      ]
+    },
+    {
+      "id": "cc8",
+      "name": "Kahve Yanı Mini",
+      "price": 8,
+      "unit": "adet",
+      "minQty": 200,
+      "shelfLife": "21 gün",
+      "description": "Fincan tabağına sığan mini tereyağlı kurabiyeler. Kafeler için ikram serisi.",
+      "category": "kafe",
+      "image": "/uploads/seed/classic-8.svg",
+      "images": [
+        "/uploads/seed/classic-8.svg"
+      ]
+    }
+  ],
+  "concept": [
+    {
+      "id": "ck1",
+      "name": "Yılbaşı Ağacı",
+      "price": 65,
+      "unit": "adet",
+      "minQty": 20,
+      "shelfLife": "30 gün",
+      "description": "Şeker hamuru kaplı, inci şekerli yılbaşı ağacı. Kurumsal hediye ve yılbaşı masaları için.",
+      "category": "yilbasi",
+      "image": "/uploads/seed/concept-1.svg",
+      "images": [
+        "/uploads/seed/concept-1.svg"
+      ]
+    },
+    {
+      "id": "ck2",
+      "name": "Kardan Adam",
+      "price": 60,
+      "unit": "adet",
+      "minQty": 20,
+      "shelfLife": "30 gün",
+      "description": "Atkılı, havuç burunlu kardan adam. Yılbaşı kutularının en tatlı üyesi.",
+      "category": "yilbasi",
+      "image": "/uploads/seed/concept-2.svg",
+      "images": [
+        "/uploads/seed/concept-2.svg"
+      ]
+    },
+    {
+      "id": "ck3",
+      "name": "Zencefilli Kurabiye Adam",
+      "price": 45,
+      "unit": "adet",
+      "minQty": 30,
+      "shelfLife": "30 gün",
+      "description": "Tarçın ve zencefil kokulu, royal icing süslemeli klasik yılbaşı kurabiyesi.",
+      "category": "yilbasi",
+      "image": "/uploads/seed/concept-3.svg",
+      "images": [
+        "/uploads/seed/concept-3.svg"
+      ]
+    },
+    {
+      "id": "ck4",
+      "name": "Doğum Günü Pastası",
+      "price": 70,
+      "unit": "adet",
+      "minQty": 12,
+      "shelfLife": "30 gün",
+      "description": "Mumlu, şekerlemeli minik pasta kurabiye. İsim ve yaş yazılabilir.",
+      "category": "dogum-gunu",
+      "image": "/uploads/seed/concept-4.svg",
+      "images": [
+        "/uploads/seed/concept-4.svg"
+      ]
+    },
+    {
+      "id": "ck5",
+      "name": "Rakamlı Yaş Kurabiyesi",
+      "price": 55,
+      "unit": "adet",
+      "minQty": 12,
+      "shelfLife": "30 gün",
+      "description": "Her yaş için rakam kurabiye. Renk ve sprinkle seçimi size özel.",
+      "category": "dogum-gunu",
+      "image": "/uploads/seed/concept-5.svg",
+      "images": [
+        "/uploads/seed/concept-5.svg"
+      ]
+    },
+    {
+      "id": "ck6",
+      "name": "Bebek Tulumu",
+      "price": 60,
+      "unit": "adet",
+      "minQty": 20,
+      "shelfLife": "30 gün",
+      "description": "Pastel tonlarda, isim yazılabilen bebek tulumu. Baby shower ve mevlüt hediyeliği.",
+      "category": "baby-shower",
+      "image": "/uploads/seed/concept-6.svg",
+      "images": [
+        "/uploads/seed/concept-6.svg"
+      ]
+    },
+    {
+      "id": "ck7",
+      "name": "Ayıcık",
+      "price": 55,
+      "unit": "adet",
+      "minQty": 20,
+      "shelfLife": "30 gün",
+      "description": "Fiyonklu tatlı ayıcık. Pembe, mavi veya krem tonlarında hazırlanır.",
+      "category": "baby-shower",
+      "image": "/uploads/seed/concept-7.svg",
+      "images": [
+        "/uploads/seed/concept-7.svg"
+      ]
+    },
+    {
+      "id": "ck8",
+      "name": "Logolu Kurumsal Kurabiye",
+      "price": 50,
+      "unit": "adet",
+      "minQty": 100,
+      "shelfLife": "30 gün",
+      "description": "Firmanızın logosu şeker hamuru üzerine basılır. Lansman, toplantı ve müşteri hediyeleri için.",
+      "category": "kurumsal",
+      "image": "/uploads/seed/concept-8.svg",
+      "images": [
+        "/uploads/seed/concept-8.svg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+data/*.tmp
+.env
+
+# müşteri ve işletme verileri (kişisel veri: git'e girmez, ayrıca yedekleyin)
+data/requests.json
+data/venues.json
+
+# yönetim panelinden yüklenen fotoğraflar (örnek görseller hariç)
+uploads/*
+!uploads/seed/

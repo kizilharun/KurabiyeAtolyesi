@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Yönetim Paneli</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23e3ad62'/><circle cx='36' cy='40' r='6' fill='%234a2616'/><circle cx='60' cy='34' r='5' fill='%234a2616'/><circle cx='58' cy='62' r='6' fill='%234a2616'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500..600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main id="login" class="center">
+      <form class="card login-card" id="login-form">
+        <h1>Yönetim Paneli</h1>
+        <p class="muted">Talepleri, işletmeleri ve ürünleri yönetmek için giriş yapın.</p>
+        <input type="password" id="password" placeholder="Şifre" autocomplete="current-password" required />
+        <button class="btn primary" type="submit">Giriş yap</button>
+        <p class="error" id="login-error"></p>
+      </form>
+    </main>
+
+    <main id="app" hidden>
+      <header class="bar">
+        <div class="title"><b>Yönetim Paneli</b></div>
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-world="requests">Talepler <i class="tab-badge" id="new-count" hidden></i></button>
+          <button class="tab" data-world="venues">İşletmeler & QR</button>
+          <button class="tab" data-world="classics">Tereyağlı Klasikler</button>
+          <button class="tab" data-world="concept">Konsept Kurabiyeler</button>
+          <button class="tab" data-world="categories">Kategoriler</button>
+          <button class="tab" data-world="brand">Marka</button>
+        </nav>
+        <div class="bar-actions">
+          <a class="btn ghost" href="/" target="_blank">Siteyi gör ↗</a>
+          <button class="btn ghost" id="logout">Çıkış</button>
+        </div>
+      </header>
+
+      <section id="requests-view">
+        <div class="req-top">
+          <div class="seg" id="req-filter">
+            <button class="active" data-f="open">Açık</button>
+            <button data-f="yeni">Yeni</button>
+            <button data-f="numune">Numune</button>
+            <button data-f="siparis">Sipariş</button>
+            <button data-f="etkinlik">Etkinlik</button>
+            <button data-f="done">Kapanan</button>
+            <button data-f="all">Tümü</button>
+          </div>
+          <input id="req-search" type="search" placeholder="İsim, işletme, telefon ara" />
+          <button class="btn ghost sm" id="req-refresh">Yenile</button>
+        </div>
+        <div class="stats" id="req-stats"></div>
+        <div id="req-list"></div>
+      </section>
+
+      <section id="venues-view" hidden>
+        <form class="card venue-form" id="venue-form">
+          <h2 id="venue-form-title">İşletme ekle</h2>
+          <p class="muted">Numune bıraktığınız kafe/pastaneyi ekleyin; ona özel QR kartı oluşur. Kartı okutan işletme adıyla karşılanır ve talepleri size o işletme adına düşer.</p>
+          <div class="row two">
+            <input name="name" placeholder="İşletme adı (ör. Mavi Kapı Kafe)" maxlength="80" required />
+            <input name="contact" placeholder="Yetkili kişi" maxlength="80" />
+          </div>
+          <div class="row two">
+            <input name="phone" placeholder="Telefon" maxlength="30" />
+            <input name="address" placeholder="Adres / semt" maxlength="200" />
+          </div>
+          <textarea name="note" rows="2" maxlength="600" placeholder="Not (ör. hangi numuneler bırakıldı, ne zaman tekrar uğranacak)"></textarea>
+          <div class="row">
+            <button class="btn primary" type="submit" id="venue-submit">Ekle</button>
+            <button class="btn ghost" type="button" id="venue-cancel" hidden>Vazgeç</button>
+            <span class="msg" id="venue-msg"></span>
+          </div>
+        </form>
+        <div class="card src-card" id="src-card"></div>
+        <div class="venue-grid" id="venue-list"></div>
+      </section>
+
+      <section id="products-view" hidden>
+        <form class="card add-card" id="add-form">
+          <div class="photos">
+            <label class="drop" id="drop">
+              <input type="file" id="image" accept="image/jpeg,image/png,image/webp" multiple hidden />
+              <img id="preview" alt="" hidden />
+              <span class="cover-tag" id="cover-tag" hidden>Kapak</span>
+              <span class="drop-hint"><b>Fotoğraf seç</b><br />veya buraya sürükle<br /><small>Birden fazla seçebilirsiniz · en fazla 8<br />JPG, PNG, WEBP · her biri en fazla 12MB</small></span>
+            </label>
+            <div class="ph-list" id="ph-list" hidden></div>
+            <p class="ph-note" id="ph-note" hidden>İlk fotoğraf kapaktır: sitedeki ürün panosunda ve listede o görünür. Diğerleri ürün penceresinde galeri olarak açılır.</p>
+          </div>
+          <div class="fields">
+            <h2 id="form-title">Yeni ürün ekle</h2>
+            <input name="name" placeholder="Ürün adı (ör. Tereyağlı Kurabiye)" maxlength="80" required />
+            <div class="row two">
+              <input name="price" type="number" min="0" step="1" placeholder="Fiyat (₺)" required />
+              <select name="category" id="category" aria-label="Kategori"></select>
+            </div>
+            <div class="row three">
+              <label class="mini">Birim<input name="unit" placeholder="adet" maxlength="40" /></label>
+              <label class="mini">En az sipariş<input name="minQty" type="number" min="0" step="1" placeholder="ör. 50" /></label>
+              <label class="mini">Raf ömrü<input name="shelfLife" placeholder="ör. 15 gün" maxlength="60" /></label>
+            </div>
+            <textarea name="description" rows="3" maxlength="600" placeholder="Kısa açıklama — içindekiler, tadı, ne için uygun?"></textarea>
+            <div class="row">
+              <button class="btn primary" type="submit" id="submit-btn">Ekle</button>
+              <button class="btn ghost" type="button" id="cancel-edit" hidden>Vazgeç</button>
+              <span class="msg" id="form-msg"></span>
+            </div>
+          </div>
+        </form>
+        <p class="muted hint">Her kategori, karakterin yürüdüğü yolda ayrı bir bölgedir. Ürünler bölgelerinin içinde bu sırayla dizilir; okları kullanarak sıralayabilirsiniz. Bir ürüne en fazla 8 fotoğraf ekleyebilirsiniz.</p>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <section id="categories-view" hidden>
+        <div class="card cat-card">
+          <div class="cat-head">
+            <h2>Kategoriler</h2>
+            <div class="seg" id="cat-world">
+              <button class="active" data-w="classics">Tereyağlı Klasikler</button>
+              <button data-w="concept">Konsept Kurabiyeler</button>
+            </div>
+          </div>
+          <p class="muted">Sıralama, sitedeki bölge sırasıdır. Ürünü olmayan kategori sitede görünmez. Silinen kategorinin ürünleri ilk kategoriye taşınır.</p>
+          <div id="cat-list"></div>
+          <div class="row">
+            <button class="btn ghost" type="button" id="cat-add">+ Kategori ekle</button>
+            <button class="btn primary" type="button" id="cat-save">Kaydet</button>
+            <span class="msg" id="cat-msg"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="brand-view" hidden>
+        <form class="card brand-card" id="brand-form">
+          <h2>Marka bilgileri</h2>
+          <label>İşletme adı <input name="name" maxlength="120" /></label>
+          <label>Slogan <input name="tagline" maxlength="120" /></label>
+          <label>WhatsApp numarası <input name="whatsapp" placeholder="905xxxxxxxxx" maxlength="20" /></label>
+          <label>Instagram kullanıcı adı <input name="instagram" maxlength="60" /></label>
+          <label>Telefon <input name="phone" maxlength="30" /></label>
+          <label>E-posta <input name="email" maxlength="120" /></label>
+          <div class="row"><button class="btn primary" type="submit">Kaydet</button><span class="msg" id="brand-msg"></span></div>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/src/admin/admin.js"></script>
+  </body>
+</html>
