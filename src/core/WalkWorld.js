@@ -301,7 +301,7 @@ export class WalkWorld {
     });
 
     // Kamera
-    const k = this.portrait ? 1.55 : 1;
+    const k = this.portrait ? (this.cfg.portraitK ?? 1.55) : 1;
     const kd = k * (this.cfg.camDist ?? 1);
     const lift = this.cfg.lookLift ?? 0;
     const c = ch.group.position;

@@ -33,6 +33,7 @@ export class BakeryWorld extends WalkWorld {
         camDist: 0.74, // oda içi: kamera biraz daha yakın
         focusDist: 1.0, // ürünün önünde dururken kız da şövale de kadrajda kalsın
         charHeight: 2.3, // pastacı kız ekranda belirgin olsun
+        portraitK: 1.28, // telefonda kamera daha yakın: kız küçük kalmasın
         lookLift: 0.45, // bakış yukarıda, boş zemin azalsın
         shadowColor: 'rgba(90,55,35,0.45)',
       },

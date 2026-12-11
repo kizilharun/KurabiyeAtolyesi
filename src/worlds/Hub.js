@@ -12,7 +12,7 @@ import { damp, isMobile } from '../core/utils.js';
  */
 const IMG_ASPECT = 2; // 4096×2048
 // görsel koordinatları (0..1, y aşağı)
-const PORTRAIT_SPAN = 0.8;
+const PORTRAIT_SPAN = 0.72;
 const HOTSPOTS = {
   classics: { c: [0.42, 0.72], r: [0.21, 0.115] }, // tepsi + soğutma teli
   concept: { c: [0.705, 0.765], r: [0.15, 0.18] }, // süslü kurabiye tabakları
@@ -198,12 +198,18 @@ export class Hub {
     const tb = title?.getBoundingClientRect();
     const cb = cta?.getBoundingClientRect();
     if (tb?.height) top = tb.bottom - 6;
-    if (cb?.height) bottom = cb.top - 36; // altta kapı etiketleri için yer
-    if (bottom - top < H * 0.28) bottom = top + H * 0.28;
-    // görselin yatayda en az PORTRAIT_SPAN kadarı görünsün (kız da tabaklar da sığsın); bant boşluğun ortasına oturur
+    if (cb?.height) bottom = cb.top - 10;
+    if (bottom - top < H * 0.2) bottom = top + H * 0.2;
+    // Görselin yatayda PORTRAIT_SPAN kadarı görünür (kız da tabaklar da sığar).
+    // Kapı etiketleri her zaman görselin hemen altında; yer azsa görsel küçülür, hiçbir şey çakışmaz.
+    // Görsel + etiketler birlikte boşluğun ortasına oturur.
+    const LH = Math.max(...['classics', 'concept'].map((k) => document.getElementById(`portal-${k}`)?.offsetHeight || 70));
     const fit = innerWidth / (PORTRAIT_SPAN * IMG_ASPECT);
-    const h = Math.min(bottom - top, fit);
-    const y = top + (bottom - top - h) * 0.5;
+    const avail = bottom - top;
+    const h = Math.max(Math.min(fit, avail - LH - 4), 120);
+    const y = top + Math.max(0, avail - h - LH - 4) * 0.5;
+    this.labelsBelow = true;
+    this.labelBottom = bottom;
     this.rect = { x: 0, y: y / H, w: 1, h: h / H };
   }
   /** Görselin ekranda görünen penceresi (cover + odak + paralaks + dalış) */
@@ -310,8 +316,10 @@ export class Hub {
     const h = HOTSPOTS[key];
     const p = this.toScreen(h.c[0], h.c[1] + h.r[1] * (key === 'classics' ? 0.55 : 0.3));
     if (this.portrait) {
-      // dar ekranda iki etiket yan yana, bandın hemen altında
-      p.y = (this.rect.y + this.rect.h) * innerHeight - 14;
+      // dar ekranda iki etiket yan yana: görselin altında ya da alt kenarına yarı binmiş
+      const lh = document.getElementById(`portal-${key}`)?.offsetHeight || 70;
+      const band = (this.rect.y + this.rect.h) * innerHeight;
+      p.y = this.labelsBelow ? band - 4 : Math.min(band - lh * 0.5, this.labelBottom - lh);
       p.x = innerWidth * (key === 'classics' ? 0.27 : 0.73);
     }
     p.x = Math.min(Math.max(p.x, 90), innerWidth - 90);

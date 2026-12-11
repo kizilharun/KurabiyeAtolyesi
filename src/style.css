@@ -2575,3 +2575,72 @@ body[data-view='hub'] .vignette {
     animation: none;
   }
 }
+
+/* ================================================================ TELEFON DÜZELTMELERİ */
+/* iOS tarih kutusu kendi genişliğini dayatıp formu yatay kaydırıyordu */
+.rq-body {
+  overflow-x: hidden;
+}
+.rq-field input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  text-align: left;
+}
+.rq-field input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+}
+.rq-foot {
+  box-shadow: 0 -10px 18px -12px rgba(110, 70, 40, 0.18);
+}
+
+/* dikey ekran girişi: kısa ekranlarda (uygulama içi tarayıcılar) başlık sıkılaşır, görsel büyür */
+@media (max-aspect-ratio: 9/10) {
+  .hub-title .ask .ask-long {
+    display: none;
+  }
+  .hub-title .ask {
+    padding: 6px 14px;
+  }
+  .portal-label {
+    box-shadow: 0 0 0 3px #fffaf2, 0 0 0 4.5px rgba(169, 184, 148, 0.7), 0 12px 26px -10px rgba(110, 70, 40, 0.5);
+  }
+}
+@media (max-aspect-ratio: 9/10) and (max-height: 760px) {
+  .hub-title {
+    padding-top: calc(max(10px, env(safe-area-inset-top)) + 58px);
+  }
+  .hub-title .kicker {
+    margin-bottom: 2px;
+    font-size: 10.5px;
+  }
+  .hub-title h1 {
+    font-size: clamp(32px, 9.5vw, 46px);
+  }
+  .hub-title .sub {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+  .hub-title .ask {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .cta-main {
+    padding: 12px 20px;
+  }
+  .cta-alt {
+    padding: 10px 8px;
+  }
+  .cta-row {
+    gap: 7px;
+  }
+  .hub-cta {
+    gap: 7px;
+  }
+  .pl-go {
+    padding: 3px 10px 4px;
+  }
+}
