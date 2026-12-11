@@ -358,7 +358,10 @@ export class UI {
     // tekrar gelen ziyaretçi için tanıtım daha kısa
     const k = quick ? 0.45 : 1;
     gsap.fromTo('#hub-ui .hub-title > *', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1 * k, stagger: 0.12 * k, ease: 'power3.out', delay: 0.2 * k });
-    gsap.fromTo('.portal-label', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 * k, stagger: 0.15 * k, ease: 'power3.out', delay: 0.7 * k });
+    // Etiketin konumu her karede transform ile verilir (placePortalLabel); animasyon ona dokunmamalı,
+    // yoksa etiketler animasyon boyunca sol üst köşede görünür. Etiket yalnızca saydamlıkla, içi kayarak gelir.
+    gsap.fromTo('.portal-label', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 * k, stagger: 0.15 * k, ease: 'power2.out', delay: 0.7 * k });
+    gsap.fromTo('.portal-label > *', { y: 10 }, { y: 0, duration: 0.9 * k, stagger: 0.08 * k, ease: 'power3.out', delay: 0.7 * k });
   }
   placePortalLabel(key, pos, hovered) {
     const el = this.portalLabels[key];

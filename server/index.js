@@ -21,10 +21,13 @@ const REQUESTS_FILE = path.join(ROOT, 'data', 'requests.json');
 const VENUES_FILE = path.join(ROOT, 'data', 'venues.json');
 const DEV = process.argv.includes('--dev');
 const PORT = Number(process.env.PORT || 5173);
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '123456';
+// Yönetim şifresi ortam değişkeninden gelir. Yalnızca yerel geliştirmede (--dev) yedek şifre vardır;
+// canlıda ADMIN_PASSWORD yoksa yönetim paneli tamamen kapalı kalır.
+const DEV_PASSWORD = process.env.DEV_ADMIN_PASSWORD || '123456';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || (DEV ? DEV_PASSWORD : '');
 
 if (!process.env.ADMIN_PASSWORD) {
-  console.warn('⚠  ADMIN_PASSWORD tanımlı değil, varsayılan şifre kullanılıyor: 123456 (canlıya almadan önce değiştirin)');
+  console.warn(DEV ? '⚠  Geliştirme modu: yerel yönetim şifresi kullanılıyor (ADMIN_PASSWORD ile değiştirebilirsiniz)' : '⚠  ADMIN_PASSWORD tanımlı değil: yönetim paneli kapalı');
 }
 
 fssync.mkdirSync(REQ_DIR, { recursive: true });
@@ -82,6 +85,7 @@ app.set('trust proxy', 'loopback'); // nginx vb. ters vekil arkasında gerçek z
 app.use(express.json());
 
 const auth = (req, res, next) => {
+  if (!ADMIN_PASSWORD) return res.status(503).json({ error: 'Yönetim paneli kapalı: sunucuda ADMIN_PASSWORD ayarlanmamış' });
   const given = Buffer.from(String(req.get('x-admin-password') || ''));
   const real = Buffer.from(ADMIN_PASSWORD);
   if (given.length === real.length && crypto.timingSafeEqual(given, real)) return next();

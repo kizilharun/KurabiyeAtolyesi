@@ -27,7 +27,7 @@ npm run build
 ADMIN_PASSWORD="guclu-bir-sifre" PORT=8080 npm start
 ```
 
-> Varsayılan yönetim şifresi `123456`. Canlıya almadan önce mutlaka `ADMIN_PASSWORD` ortam değişkenini ayarlayın.
+> Yönetim şifresi `ADMIN_PASSWORD` ortam değişkeninden okunur. Bu değişken tanımlı değilse canlı sunucuda yönetim paneli kapalı kalır.
 
 ## Yönetim paneli (`/admin.html`)
 
