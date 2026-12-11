@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kurabiye Atölyesi — El yapımı tereyağlı ve konsept kurabiyeler</title>
+    <meta name="description" content="Atölyemizde dolaşın, kurabiyeleri raflarda görün. Kafe ve pastaneler için tereyağlı klasik lezzetler; doğum günü, baby shower ve yılbaşı için şeker hamuru konsept kurabiyeler. Numune ve sipariş talebi." />
+    <meta name="theme-color" content="#fbf1e4" />
+    <meta property="og:title" content="Kurabiye Atölyesi" />
+    <meta property="og:description" content="El yapımı tereyağlı ve konsept kurabiyeler — numune iste, sipariş ver, etkinliğine özel teklif al." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23e3ad62'/><circle cx='36' cy='40' r='6' fill='%234a2616'/><circle cx='60' cy='34' r='5' fill='%234a2616'/><circle cx='58' cy='62' r='6' fill='%234a2616'/><circle cx='38' cy='66' r='4' fill='%234a2616'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/KurabiyeAtolyesi/assets/character.png" as="image" />
+    <!-- Kritik stil: asıl CSS ve yazı tipleri gelene kadar yalnızca yükleme ekranı görünsün (kayma olmasın) -->
+    <style>html,body{background:#fbf1e4;margin:0}#loader{z-index:60;color:#5a3a2a;text-align:center;background:radial-gradient(circle at 50% 40%,#fffaf2 0%,#fbf1e4 55%,#f2dfc6 100%);place-items:center;font-family:Georgia,serif;display:grid;position:fixed;inset:0}.loader-baker{width:150px;height:auto;margin:0 auto;display:block}.loader-track{background:#c0803d29;border-radius:5px;width:180px;height:5px;margin:0 auto;overflow:hidden}#loader-bar{transform-origin:0;background:#c0803d;height:100%;transform:scaleX(0)}html:not(.css-ready) body>:not(#loader){visibility:hidden}</style>
+    <script type="module" crossorigin src="/KurabiyeAtolyesi/assets/main-BaWBNRkb.js"></script>
+    <link rel="stylesheet" crossorigin href="/KurabiyeAtolyesi/assets/main-DnH71h7J.css">
+  </head>
+  <body data-view="loading">
+    <canvas id="scene" aria-label="İnteraktif 3B deneyim"></canvas>
+    <div id="scroll-space"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="Ana sayfa">
+        <span class="brand-text"><b data-brand-name>Kurabiye Atölyesi</b><small data-brand-tagline></small></span>
+      </a>
+      <nav class="topnav">
+        <button id="back-btn" class="pill" hidden><i aria-hidden="true">←</i><span class="back-text"> Atölyeye dön</span></button>
+        <a class="pill ghost nav-world" href="#/konsept" data-portal="concept">Konsept Kurabiyeler</a>
+        <a class="pill ghost nav-world" href="#/klasikler" data-portal="classics">Klasik Lezzetler</a>
+        <button class="pill ghost nav-shop" data-catalog>Tüm ürünler</button>
+        <button class="pill solid nav-req" data-req="siparis" aria-label="Sipariş listem ve talepler"><span class="nav-req-text">Talep / Sipariş</span><i class="badge" data-cart-count hidden>0</i></button>
+      </nav>
+    </header>
+
+    <!-- GİRİŞ ADASI -->
+    <section id="hub-ui" hidden>
+      <div class="hub-title">
+        <div class="hub-head">
+          <p class="kicker" id="hub-kicker">Hoş geldin</p>
+          <h1 data-brand-name>Kurabiye Atölyesi</h1>
+          <p class="sub" data-brand-tagline></p>
+          <p class="ask"><i aria-hidden="true">↓</i> Tepsiye ya da süslü tabaklara dokun<span class="ask-long">, atölyeyi yürüyerek gez</span></p>
+        </div>
+        <div class="hub-cta">
+          <div class="cta-row">
+            <button class="cta-main" data-req="numune">Numune iste</button>
+            <button class="cta-alt" data-req="siparis">Sipariş ver</button>
+            <button class="cta-alt" data-req="etkinlik">Etkinlik teklifi al</button>
+          </div>
+          <button class="cta-or" data-catalog>Tüm ürünleri liste hâlinde gör</button>
+        </div>
+      </div>
+      <button class="portal-label" id="portal-concept" data-portal="concept">
+        <span class="pl-text"><b>Konsept Kurabiyeler</b><small>Doğum günü · baby shower · yılbaşı</small></span>
+        <span class="pl-go">İçeri gir <i>→</i></span>
+      </button>
+      <button class="portal-label" id="portal-classics" data-portal="classics">
+        <span class="pl-text"><b>Klasik Lezzetler</b><small>Kafe & pastane vitrini</small></span>
+        <span class="pl-go">İçeri gir <i>→</i></span>
+      </button>
+    </section>
+
+    <!-- YÜRÜYÜŞ DÜNYASI -->
+    <section id="world-ui" hidden>
+      <!-- mobil: o anki kategori; dokununca kategori listesi açılır -->
+      <button id="cat-pill" class="fade-in" aria-haspopup="true"><small>Kategori</small><b id="cat-pill-name"></b><span>Değiştir</span></button>
+      <div id="scroll-hint" class="fade-in">
+        <span class="mouse" aria-hidden="true"><i></i></span>
+        <span id="scroll-hint-text"></span>
+      </div>
+      <!-- yol haritası: kategoriler ve ürünler (masaüstünde sağda, mobilde alttan açılan liste) -->
+      <div id="route-scrim"></div>
+      <nav id="route" aria-label="Yol haritası">
+        <div class="rt-head"><p class="kicker">Yol haritası</p><button class="rt-close" data-rt-close>Kapat</button></div>
+        <div class="rt-list" id="rt-list" data-lenis-prevent></div>
+      </nav>
+      <div id="product-label"></div>
+      <!-- mobil: kaydırılabilir ürün kartları, kızı yürütür -->
+      <div id="dock" class="fade-in" hidden><div id="dock-scroll"></div></div>
+      <div id="end-card">
+        <p class="kicker">Yolun sonu</p>
+        <h3>Afiyet olsun!</h3>
+        <p>Beğendiklerinizi listeye eklediyseniz siparişinizi gönderin; işletmeniz için ücretsiz tadım numunesi de bırakabiliriz.</p>
+        <div class="end-actions">
+          <button class="btn btn-primary" data-req="siparis">Siparişi tamamla</button>
+          <button class="btn btn-ghost" data-req="numune">Numune iste</button>
+          <button class="btn btn-ghost" data-req="etkinlik">Etkinlik teklifi</button>
+        </div>
+        <div class="end-actions end-social">
+          <a id="end-whatsapp" class="btn-link" target="_blank" rel="noopener">WhatsApp</a>
+          <a id="end-instagram" class="btn-link" data-instagram target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div class="end-links">
+          <button class="btn-link" data-top>↑ Başa dön</button>
+          <button class="btn-link" id="end-switch" data-portal="concept">Diğer dünyaya geç →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG: tüm ürünler, kategori listesi ve arama -->
+    <div id="catalog" role="dialog" aria-modal="true" aria-label="Tüm ürünler" aria-hidden="true">
+      <div class="cl-backdrop" data-cl-close></div>
+      <div class="cl-panel" data-lenis-prevent>
+        <header class="cl-head">
+          <div class="cl-title">
+            <p class="kicker">Hızlı alışveriş</p>
+            <h2>Tüm ürünler</h2>
+          </div>
+          <div class="cl-worlds" id="cl-worlds" role="tablist"></div>
+          <input id="cl-search" type="search" placeholder="Ürün ara" autocomplete="off" aria-label="Ürün ara" />
+          <button class="cl-close" data-cl-close>Kapat</button>
+        </header>
+        <div class="cl-body">
+          <nav class="cl-cats" id="cl-cats" aria-label="Kategoriler"></nav>
+          <div class="cl-grid" id="cl-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÜRÜN DETAYI -->
+    <div id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="m-backdrop" data-close></div>
+      <div class="m-card" data-lenis-prevent>
+        <button class="m-close" data-close aria-label="Kapat">×</button>
+        <button class="m-nav prev" data-prev aria-label="Önceki">‹</button>
+        <button class="m-nav next" data-next aria-label="Sonraki">›</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- TALEP PANELİ: sipariş listesi, numune, etkinlik teklifi -->
+    <div id="req" role="dialog" aria-modal="true" aria-label="Talep ve sipariş" aria-hidden="true">
+      <div class="rq-backdrop" data-req-close></div>
+      <aside class="rq-panel" data-lenis-prevent>
+        <header class="rq-head">
+          <p class="kicker">Kurabiye Atölyesi</p>
+          <button class="rq-close" data-req-close aria-label="Kapat">×</button>
+          <nav class="rq-tabs" id="req-tabs" role="tablist"></nav>
+        </header>
+        <div class="rq-body" id="req-body"></div>
+      </aside>
+    </div>
+
+    <!-- QR ile gelen işletmeye selam -->
+    <div id="venue-banner" hidden>
+      <p><small>Hoş geldiniz</small><b id="venue-name"></b></p>
+      <div>
+        <button class="btn btn-primary" data-req="siparis">Hızlı sipariş</button>
+        <button class="btn btn-ghost" data-req="numune">Yeni numune</button>
+      </div>
+      <button class="vb-close" aria-label="Kapat">×</button>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- GEÇİŞ PERDESİ -->
+    <div id="curtain" aria-hidden="true">
+      <div class="walker"></div>
+    </div>
+
+    <!-- YÜKLEME -->
+    <div id="loader">
+      <div class="loader-inner">
+        <img class="loader-baker" src="/KurabiyeAtolyesi/assets/baker.png" alt="" />
+        <p class="loader-brand" data-brand-name>Kurabiye Atölyesi</p>
+        <div class="loader-track"><div id="loader-bar"></div></div>
+        <p id="loader-text">Yükleniyor…</p>
+      </div>
+    </div>
+
+    <noscript>Bu deneyim için JavaScript gereklidir.</noscript>
+  </body>
+</html>
