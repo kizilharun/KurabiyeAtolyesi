@@ -325,6 +325,7 @@ export class RequestPanel {
     if (this.type === 'etkinlik') this.photos.forEach((f) => fd.append('photos', f));
 
     this.saveContact();
+    if (STATIC) return this.sendViaWhatsApp(fd, items);
     btn.disabled = true;
     btn.textContent = 'Gönderiliyor…';
     try {
@@ -345,10 +346,28 @@ export class RequestPanel {
   }
 }
 
+/** Statik önizleme (sunucusuz): talep WhatsApp mesajı olarak hazırlanır */
+const STATIC = !!import.meta.env.VITE_STATIC;
+const FIELD_LABELS = { name: 'Ad soyad', phone: 'Telefon', email: 'E-posta', business: 'İşletme', city: 'Şehir', eventDate: 'Tarih', quantity: 'Adet', theme: 'Tema', colors: 'Renk / yazı', budget: 'Bütçe', note: 'Not' };
+RequestPanel.prototype.sendViaWhatsApp = function (fd, items) {
+  const lines = [`Merhaba! ${TYPES[this.type].tab} talebim:`];
+  for (const it of items) lines.push(`• ${it.name}${it.qty ? ` × ${it.qty}` : ''}`);
+  for (const [k, label] of Object.entries(FIELD_LABELS)) {
+    const v = String(fd.get(k) || '').trim();
+    if (v) lines.push(`${label}: ${v}`);
+  }
+  open(this.ui.waLink(lines.join('\n')), '_blank');
+  this.sent = { type: this.type, name: String(fd.get('name') || '').trim() };
+  if (this.type !== 'etkinlik') this.cart = [];
+  this.photos = [];
+  this.persist();
+  this.body.innerHTML = this.successHtml();
+};
+
 /** QR ile gelen işletme ve kaynak (instagram vb.) takibi */
 export async function trackArrival({ venueSlug, source }) {
   let venue = null;
-  if (venueSlug) {
+  if (venueSlug && !STATIC) {
     try {
       const r = await fetch(`/api/venue/${encodeURIComponent(venueSlug)}`);
       if (r.ok) {
@@ -360,7 +379,7 @@ export async function trackArrival({ venueSlug, source }) {
   if (source) storage.set(SOURCE_KEY, source);
   // aynı oturumda bir kez say
   const key = `ka-counted-${venueSlug || ''}-${source || ''}`;
-  if ((venueSlug || source) && !sessionStorage.getItem(key)) {
+  if ((venueSlug || source) && !STATIC && !sessionStorage.getItem(key)) {
     try {
       sessionStorage.setItem(key, '1');
     } catch {}

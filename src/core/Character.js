@@ -8,7 +8,7 @@ const CELL_ASPECT = 468 / 640; // tools/build_sprite.py çıktısı
 let baseTexture = null;
 export async function loadCharacterTexture(renderer) {
   if (baseTexture) return baseTexture;
-  const tex = await new THREE.TextureLoader().loadAsync('/assets/character.png');
+  const tex = await new THREE.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}assets/character.png`);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   tex.generateMipmaps = true;

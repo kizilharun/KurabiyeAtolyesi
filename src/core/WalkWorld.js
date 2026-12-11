@@ -326,7 +326,7 @@ export class WalkWorld {
     desiredPos.y += this.parallax.y * 0.3;
 
     // portre ekranda bakış biraz yukarıda: ön plandaki boş zemin azalır
-    const look = new THREE.Vector3(c.x + 1.8, c.y + 1.15 + lift + (this.portrait ? 1.0 : 0), c.z - 0.6);
+    const look = new THREE.Vector3(c.x + (this.portrait ? 0.75 : 1.8), c.y + 1.15 + lift + (this.portrait ? 1.0 : 0), c.z - 0.6);
     if (nearest >= 0) {
       const ex = this.exhibits[nearest];
       if (ex) {

@@ -13,6 +13,48 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <link rel="preload" href="/assets/character.png" as="image" />
+    <!-- Kritik stil: asıl CSS ve yazı tipleri gelene kadar yalnızca yükleme ekranı görünsün (kayma olmasın) -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #fbf1e4;
+      }
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 50% 40%, #fffaf2 0%, #fbf1e4 55%, #f2dfc6 100%);
+        font-family: Georgia, serif;
+        color: #5a3a2a;
+        text-align: center;
+      }
+      .loader-baker {
+        display: block;
+        width: 150px;
+        height: auto;
+        margin: 0 auto;
+      }
+      .loader-track {
+        width: 180px;
+        height: 5px;
+        margin: 0 auto;
+        border-radius: 5px;
+        background: rgba(192, 128, 61, 0.16);
+        overflow: hidden;
+      }
+      #loader-bar {
+        height: 100%;
+        background: #c0803d;
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      html:not(.css-ready) body > :not(#loader) {
+        visibility: hidden;
+      }
+    </style>
   </head>
   <body data-view="loading">
     <canvas id="scene" aria-label="İnteraktif 3B deneyim"></canvas>

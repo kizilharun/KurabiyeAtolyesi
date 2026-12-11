@@ -48,7 +48,7 @@ export class Hub {
     // ekranda gerçekten gereken çözünürlüğe göre 4K ya da 2K görsel
     const need = Math.max(innerWidth, innerHeight * IMG_ASPECT) * Math.min(devicePixelRatio, 2);
     const maxTex = this.ctx.renderer.capabilities.maxTextureSize;
-    const src = need > 2300 && maxTex >= 4096 ? '/assets/atelier-4k.jpg' : '/assets/atelier-2k.jpg';
+    const src = `${import.meta.env.BASE_URL}assets/${need > 2300 && maxTex >= 4096 ? 'atelier-4k' : 'atelier-2k'}.jpg`;
     const tex = await new THREE.TextureLoader().loadAsync(src);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = this.ctx.renderer.capabilities.getMaxAnisotropy();
@@ -172,6 +172,9 @@ export class Hub {
     });
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
     quad.frustumCulled = false;
+    // ekran boyutu her çizimden hemen önce gerçek çizim tamponundan alınır:
+    // piksel oranı değiştiği karede görsel bir an büyüyüp kaymasın
+    quad.onBeforeRender = (renderer) => renderer.getDrawingBufferSize(this.uniforms.uRes.value);
     this.scene.add(quad);
     this.resize();
   }
@@ -327,8 +330,6 @@ export class Hub {
   update(dt, time) {
     const U = this.uniforms;
     U.uTime.value = time;
-    const pr = this.ctx.renderer.getPixelRatio();
-    U.uRes.value.set(innerWidth * pr, innerHeight * pr);
     if (this.portrait && (this.measureT -= dt) < 0) {
       this.measureT = 0.5;
       this.measure();

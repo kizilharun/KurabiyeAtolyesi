@@ -9,6 +9,9 @@ import { disposeScene } from './core/utils.js';
 import { Hub } from './worlds/Hub.js';
 import { RequestPanel, trackArrival, REF_KEY } from './requests.js';
 
+// stil dosyası artık yüklü: index.html'deki kritik stil içeriği gizlemeyi bıraksın
+document.documentElement.classList.add('css-ready');
+
 /*
  * Adresler:
  *   #/                       giriş adası
@@ -429,7 +432,8 @@ function frame(now) {
 
 /* ---------------------------------------------------------- başlat */
 async function loadData() {
-  const r = await fetch('/api/products');
+  // statik önizlemede (GitHub Pages) ürünler derlemede üretilen dosyadan okunur
+  const r = await fetch(import.meta.env.VITE_STATIC ? `${import.meta.env.BASE_URL}api/products.json` : '/api/products');
   if (!r.ok) throw new Error('Ürünler yüklenemedi');
   return r.json();
 }
@@ -455,11 +459,26 @@ async function bootLite() {
   liteRoute();
 }
 
+/** Sitede kullanılan tüm yazı tipi kesimlerini önceden indir: başlık sonradan değişip kaymasın (en fazla 4 sn bekle) */
+function loadFonts() {
+  const faces = [
+    'italic 500 40px Fraunces',
+    'italic 600 40px Fraunces',
+    '600 40px Fraunces',
+    '400 16px Nunito',
+    '600 16px Nunito',
+    '700 16px Nunito',
+    '800 16px Nunito',
+  ];
+  const all = Promise.all(faces.map((f) => document.fonts.load(f).catch(() => null))).then(() => document.fonts.ready);
+  return Promise.race([all, new Promise((r) => setTimeout(r, 4000))]);
+}
+
 async function boot() {
   try {
     if (!renderer) return await bootLite();
     ui.setLoad(0.1, 'Fırın ısınıyor…');
-    const [data, tex] = await Promise.all([loadData(), loadCharacterTexture(renderer), document.fonts.ready]);
+    const [data, tex] = await Promise.all([loadData(), loadCharacterTexture(renderer), loadFonts()]);
     ctx.data = data;
     ctx.charTex = tex;
     ui.setBrand(data.brand);

@@ -10,3 +10,4 @@ data/venues.json
 # yönetim panelinden yüklenen fotoğraflar (örnek görseller hariç)
 uploads/*
 !uploads/seed/
+dist-pages
